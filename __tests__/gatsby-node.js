@@ -1,4 +1,6 @@
-const { onCreateNode } = require(`../gatsby-node`);
+import { jest } from '@jest/globals';
+
+import { onCreateNode } from '../gatsby-node';
 
 const createNodeId = jest.fn().mockReturnValue(`uuid-from-gatsby`);
 const createContentDigest = jest.fn().mockReturnValue(`contentDigest`);
@@ -16,12 +18,10 @@ describe('Processing source code nodes', () => {
   });
 
   const expectNodeCreated = (parent) => {
-    expect(createNode).toBeCalledWith(
+    expect(createNode).toHaveBeenCalledWith(
       expect.objectContaining({
         parent: parent,
-        internal: expect.objectContaining({
-          type: 'SourceCode'
-        })
+        internal: expect.objectContaining({ type: 'SourceCode' })
       })
     );
 
@@ -31,10 +31,7 @@ describe('Processing source code nodes', () => {
   it('should process text files without mimeTypes options', async () => {
     const node = {
       id: '42',
-      internal: {
-        type: 'File',
-        mediaType: 'text/plain'
-      }
+      internal: { type: 'File', mediaType: 'text/plain' }
     };
 
     await onCreateNode({
@@ -51,10 +48,7 @@ describe('Processing source code nodes', () => {
   it('should process ambiguous files without mimeTypes option', async () => {
     const node = {
       id: '21',
-      internal: {
-        type: 'File',
-        mediaType: 'application/octet-stream'
-      }
+      internal: { type: 'File', mediaType: 'application/octet-stream' }
     };
 
     await onCreateNode({
@@ -71,20 +65,11 @@ describe('Processing source code nodes', () => {
   it('should ignore files not specified in mimeTypes option', async () => {
     const node = {
       id: '21',
-      internal: {
-        type: 'File',
-        mediaType: 'image/png'
-      }
+      internal: { type: 'File', mediaType: 'image/png' }
     };
 
     await onCreateNode(
-      {
-        node,
-        actions,
-        loadNodeContent,
-        createNodeId,
-        createContentDigest
-      },
+      { node, actions, loadNodeContent, createNodeId, createContentDigest },
       { mimeTypes: ['image/jpeg'] }
     );
 
@@ -94,20 +79,11 @@ describe('Processing source code nodes', () => {
   it('should process files specified in mimeTypes option', async () => {
     const node = {
       id: '21',
-      internal: {
-        type: 'File',
-        mediaType: 'image/png'
-      }
+      internal: { type: 'File', mediaType: 'image/png' }
     };
 
     await onCreateNode(
-      {
-        node,
-        actions,
-        loadNodeContent,
-        createNodeId,
-        createContentDigest
-      },
+      { node, actions, loadNodeContent, createNodeId, createContentDigest },
       { mimeTypes: ['image/png'] }
     );
 

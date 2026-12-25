@@ -1,6 +1,6 @@
 {
   "name": "gatsby-transformer-source-code",
-  "version": "0.1.2",
+  "version": "0.1.0",
   "description": "Gatsby transformer plugin for source code files",
   "type": "module",
   "main": "index.js",
@@ -10,7 +10,6 @@
   },
   "author": "ayan4m1 <andrew@bulletlogic.com>",
   "license": "MIT",
-  "private": false,
   "keywords": [
     "gatsby",
     "gatsby-plugin",
@@ -18,17 +17,19 @@
     "text"
   ],
   "peerDependencies": {
-    "gatsby": "^5.13.7"
+    "gatsby": "^5.16.2"
   },
   "devDependencies": {
-    "cross-env": "^7.0.3",
-    "jest": "^29.7.0",
-    "prettier": "^3.3.3"
+    "cross-env": "^10.1.0",
+    "jest": "^30.5.2",
+    "prettier": "^3.10.3",
+    "semantic-release": "^26.0.3"
   },
   "scripts": {
-    "test": "jest"
+    "test": "cross-env NODE_OPTIONS=--experimental-vm-modules jest"
   },
   "engines": {
-    "node": ">=16.x"
-  }
+    "node": ">=22.x"
+  },
+  "packageManager": "yarn@4.19.0"
 }
